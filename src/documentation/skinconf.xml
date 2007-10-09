@@ -192,7 +192,7 @@ which will be used to configure the chosen Forrest skin.
     #footer { color: #ffffff; }
     #footer a { color: #ffffff; }
     #footer a:visited { color: #ffffff; }
-    #footer a:hover { color: #ff0000; }
+    #footer a:hover { color: #ce0000; }
   </extra-css>
   <colors>
 <!-- These values are used for the generated CSS files.
@@ -221,23 +221,23 @@ which will be used to configure the chosen Forrest skin.
      pelt: footer: the second from bottom strip containing credit logos and published date
      pelt: feedback: the optional bottom strip containing feedback link
   -->
-<color name="breadtrail" value="#000000" font="#ffffff" link="#ffffff" vlink="#ffffff" hlink="#ff0000"/>
+<color name="breadtrail" value="#000000" font="#ffffff" link="#ffffff" vlink="#ffffff" hlink="#ce0000"/>
 <color name="header" value="#ffffff"/>
-<color name="tab-selected" value="#ff0000" link="#ffffff" vlink="#ffffff" hlink="#000000"/>
-<color name="tab-unselected" value="#000000" link="#ffffff" vlink="#ffffff" hlink="#ff0000"/>
+<color name="tab-selected" value="#ce0000" link="#ffffff" vlink="#ffffff" hlink="#000000"/>
+<color name="tab-unselected" value="#000000" link="#ffffff" vlink="#ffffff" hlink="#ce0000"/>
 <color name="subtab-selected" value="#4a6d8c" link="#0F3660" vlink="#0F3660" hlink="#ff6600"/>
 <color name="subtab-unselected" value="#4a6d8c" link="#0F3660" vlink="#0F3660" hlink="#003399"/>
 <color name="heading" value="#294563"/>
 <color name="subheading" value="#003399"/>
 <color name="published" value="#4C6C8F" font="#FFFFFF"/>
 <color name="feedback" value="#4C6C8F" font="#FFFFFF" align="center"/>
-<color name="navstrip" value="#ff0000" font="#ffffff" link="#0F3660" vlink="#0F3660" hlink="#000066"/>
-<color name="menu" value="#ff0000" font="#000000" link="#000000" vlink="#000000" hlink="#ffffff"/>
-<color name="toolbox" value="#ff0000" font="#ffffff"/>
-<color name="border" value="#ff0000"/>
+<color name="navstrip" value="#ce0000" font="#ffffff" link="#0F3660" vlink="#0F3660" hlink="#000066"/>
+<color name="menu" value="#ce0000" font="#000000" link="#000000" vlink="#000000" hlink="#ffffff"/>
+<color name="toolbox" value="#ce0000" font="#ffffff"/>
+<color name="border" value="#ce0000"/>
 <color name="dialog" value="#4a6d8c"/>
 <color name="searchbox" value="#4a6d8c" font="#000000"/>
-<color name="body" value="#ffffff" font="#000000" link="#000000" vlink="#000000" hlink="#ff0000"/>
+<color name="body" value="#ffffff" font="#000000" link="#000000" vlink="#000000" hlink="#ce0000"/>
 <color name="table" value="#ffffff"/>
 <color name="table-cell" value="#ffffff"/>
 <color name="highlight" value="#ffff00"/>
@@ -245,7 +245,7 @@ which will be used to configure the chosen Forrest skin.
 <color name="note" value="#006699"/>
 <color name="warning" value="#990000"/>
 <color name="code" value="#CFDCED"/>
-<color name="footer" value="#000000" font="#ffffff" link="#ffffff" vlink="#ffffff" hlink="#ff0000"/>
+<color name="footer" value="#000000" font="#ffffff" link="#ffffff" vlink="#ffffff" hlink="#ce0000"/>
 
   <!-- Forrest site defaults
     <color name="breadtrail" value="#cedfef" font="#0F3660" link="#0F3660" vlink="#0F3660" hlink="#000066"/>
