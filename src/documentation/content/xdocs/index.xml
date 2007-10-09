@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V2.0//EN" "http://forrest.apache.org/dtd/document-v20.dtd">
+<document>
+  <header>
+    <title>Andre&apos;s CellML Tools</title>
+  </header>
+  <body>
+    <p>
+      <strong>Welcome!</strong> This will be a place for Andre to put his <a href="ext:cellml">CellML</a> software, just in case other people find some use in it. Andre currently has two tools — a <a href="site:CellMLSimulator">simulation tool</a> and a <a href="site:CellML2Dot">&quot;debugging&quot;/hierarchy visualisation tool</a>. Stay tuned as Andre tries to find the time to document the source code and fix up this web site.
+    </p>
+    <p>
+      Source code is available (under a <a href="http://www.mozilla.org/MPL/">MPL/GPL/LGPL tri-license</a>) using subversion with something like <code>'svn&nbsp;checkout&nbsp;https://cellml.svn.sourceforge.net/svnroot/cellml/CellML2Dot/trunk&nbsp;CellML2Dot'</code> or <code>'svn&nbsp;checkout&nbsp;https://cellml.svn.sourceforge.net/svnroot/cellml/CellMLSimulator/trunk&nbsp;CellMLSimulator'</code>. The code can also be browsed online from the <a href="ext:sf-project">SourceForge.net project page</a>.
+    </p>
+    <p>
+      The tools are configured using the <a href="http://www.cmake.org">CMake</a> cross platform make system. Initial instructions can be found in the BUILD files in each project. These have all been developed and used under Linux (Fedora Core 5 &amp; 6) but maybe they'll work on other platforms?
+    </p>
+  </body>
+</document>

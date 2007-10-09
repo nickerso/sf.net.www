@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Forrest site.xml
+
+This file contains an outline of the site's information content.  It is used to:
+- Generate the website menus (though these can be overridden - see docs)
+- Provide semantic, location-independent aliases for internal 'site:' URIs, eg
+<link href="site:changes"> links to changes.html (or ../changes.html if in
+  subdir).
+- Provide aliases for external URLs in the external-refs section.  Eg, <link
+  href="ext:cocoon"> links to http://cocoon.apache.org/ 
+
+See http://forrest.apache.org/docs/linking.html for more info
+-->
+<!-- The label attribute of the outer "site" element will only show
+  in the linkmap (linkmap.html).
+  Use elements project-name and group-name in skinconfig to change name of 
+  your site or project that is usually shown at the top of page.
+  No matter what you configure for the href attribute, Forrest will
+  always use index.html when you request http://yourHost/
+  See FAQ: "How can I use a start-up-page other than index.html?"
+-->
+<site label="root" href="" xmlns="http://apache.org/forrest/linkmap/1.0"
+  tab="">
+  <about label="About">
+    <index label="Welcome" href="index.html" description="Welcome to Andre&apos;s CellML tools site"/>
+    <contact label="Contact" href="contact.html" description="Andre&apos;s contact details"/>
+    <linkmap label="Site map" href="linkmap.html" description="Site map"/>
+  </about>
+  <CellMLSimulator label="CellMLSimulator" href="CellMLSimulator/" tab="simulator">
+    <index label="Index" href="index.html"/>
+  </CellMLSimulator>
+  <CellML2Dot label="CellML2Dot" href="CellML2Dot/" tab="dot">
+    <index label="Index" href="index.html"/>
+  </CellML2Dot>
+  <external-refs>
+    <sf-project href="http://sourceforge.net/projects/cellml"/>
+    <cellml href="http://www.cellml.org"/>
+    <api href="http://www.cellml.org/tools/api"/>
+    <meta-simulation href="http://www.cellml.org/specifications/metadata/simulations"/>
+    <meta-graphs href="http://www.cellml.org/specifications/metadata/graphs"/>
+    <forrest href="http://forrest.apache.org/">
+      <linking href="docs/linking.html"/>
+      <validation href="docs/validation.html"/>
+      <webapp href="docs/your-project.html#webapp"/>
+      <dtd-docs href="docs/dtd-docs.html"/>
+      <new_content_type href="docs/your-project.html#adding_new_content_type"/>
+      <buildPlugin href="docs/howto/howto-buildPlugin.html"/>
+    </forrest>
+    <forrest-zone href="http://forrest.zones.apache.org/"/>
+    <cocoon href="http://cocoon.apache.org/"/>
+    <xml.apache.org href="http://xml.apache.org/"/>
+  </external-refs>
+</site>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V2.0//EN" "http://forrest.apache.org/dtd/document-v20.dtd">
+<document>
+  <header>
+    <title>Andre&apos;s Contact Details</title>
+  </header>
+  <body>
+    <p class="address">
+      <strong>Email:</strong>&nbsp;&nbsp;<a href="mailto:&#110;&#105;&#099;&#107;&#101;&#114;&#115;&#111;&#064;&#117;&#115;&#101;&#114;&#115;&#046;&#115;&#111;&#117;&#114;&#099;&#101;&#102;&#111;&#114;&#103;&#101;&#046;&#110;&#101;&#116;" title="email me!">&#110;&#105;&#099;&#107;&#101;&#114;&#115;&#111;&#064;&#117;&#115;&#101;&#114;&#115;&#046;&#115;&#111;&#117;&#114;&#099;&#101;&#102;&#111;&#114;&#103;&#101;&#046;&#110;&#101;&#116;</a>
+      </p>
+  </body>
+</document>

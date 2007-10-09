@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V2.0//EN" "http://forrest.apache.org/dtd/document-v20.dtd">
+<document>
+  <header>
+    <title>CellML2Dot</title>
+    <abstract>
+    </abstract>
+  </header>
+  <body>
+    <p>
+      CellML2Dot is a tool which reads CellML models (1.0 and 1.1) and writes out various configurable parts of the model as dot files suitable for use with the <a href="http://www.graphviz.org">Graphviz</a> (and compatible) graph visualization software. It is an application built on top of the <a href="ext:api">CellML API implementation</a> and was initially developed as a debugging tool for complex CellML 1.1 model hierarchies.
+    </p>
+  </body>
+</document>

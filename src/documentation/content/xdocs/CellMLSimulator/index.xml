@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V2.0//EN" "http://forrest.apache.org/dtd/document-v20.dtd">
+<document>
+  <header>
+    <title>CellMLSimulator</title>
+    <abstract>
+      
+    </abstract>
+  </header>
+  <body>
+    <p>
+      This is a tool built on top of the C Code Generation Service (CCGS) from the CellML API implementation, freely available from the <a href="ext:api">CellML Project</a>. It uses the CellML <a href="ext:meta-simulation">simulation</a> and <a href="ext:meta-graphs">graphing</a> metadata to decide what simulations need to be performed using the models specified in the metadata and then (optionally) produces the described plots. It also has support for some post-processing analysis of the simulation results.
+    </p>
+  </body>
+</document>
