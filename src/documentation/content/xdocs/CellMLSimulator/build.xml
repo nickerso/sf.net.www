@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V2.0//EN" "http://forrest.apache.org/dtd/document-v20.dtd">
+<document>
+  <header>
+    <title>CellMLSimulator - building from source</title>
+    <abstract>
+      Gradually filling in the details to build CellMLSimulator from source.
+    </abstract>
+  </header>
+  <body>
+    <section>
+      <title>Dependencies</title>
+      <section>
+        <title>CellML DOM API</title>
+        <p>
+          Currently requires the subversion trunk version of the Auckland implementation of the <a href="ext:api">CellML API</a>. This is complicated by the recent change in the trunk to the new code generation services. I have started work on a <a href="ext:sf-svn-view/newCCGS-branch">branch</a> working on swapping over to the new services. But the trunk should work on revisions of the API implementation prior to the merging of the new serivces.
+        </p>
+        <p>
+          There is little documentation helping to get the Auckland API implementation built, but some documentation is starting to become <a href=" https://svn.physiomeproject.org/svn/physiome/CellML_DOM_API/trunk/docs/">available</a>. Here are the steps I use on a Fedora 6 (x86_64) machine...
+        </p>
+        <source>
+> svn checkout https://svn.physiomeproject.org/svn/physiome/CellML_DOM_API/trunk/ CellML_DOM_API
+> mkdir CellML_DOM_API-build
+> cd CellML_DOM_API
+> aclocal &amp;&amp; autoconf &amp;&amp; automake
+> cd ../CellML_DOM_API-build
+> ../CellML_DOM_API/configure --prefix $HOME/std-libs/CellML-new-CCGS --enable-corba=no --enable-context=no --enable-ccgs --enable-cis=no --enable-server=no --enable-static --enable-shared=no --enable-annotools --enable-cuses --enable-cevas --enable-vacss --enable-malaes
+> make -j 4
+> make install
+        </source>
+      </section>
+      <section>
+        <title>CVODES (Sundials)</title>
+        <p>
+          I use the CVODES numerical integrator from the <a href="ext:sundials">Sundials</a> package &mdash; currently using version 2.3.0. I grab the source .tar.gz and build it with the following steps...
+        </p>
+        <source>
+> tar xvzf sundials-2.3.0.tar.gz
+> cd sundials-2.3.0
+> ./configure --prefix=$HOME/std-libs/sundials-2.3.0 --disable-shared --disable-fcmix --disable-mpi
+> make
+> make install
+        </source>
+      </section>
+      <section>
+        <title>HDF5</title>
+        <p>
+          CellMLSimulator uses <a href="ext:hdf5">HDF5</a> for high performance data storage. In testing, the best performance was obtained using the PacketTable interface available in the 1.8.0 testing versions. Currently I am using HDF5 version 1.8.0-alpha5 built with the following steps...
+        </p>
+        <source>
+> tar xvjf hdf5-1.8.0-alpha5.tar.bz2
+> cd hdf5-1.8.0-alpha5
+> ./configure --prefix=$HOME/std-libs/hdf5-1.8.0-alpha5 --disable-shared --enable-static-exec
+> make
+> make install
+        </source>
+      </section>
+      <section>
+        <title>Redland RDF Libraries</title>
+        <p>
+          CellMLSimulator uses the <a href="ext:redland">Redland RDF Library</a> for handling metadata specified using RDF. I am currently using version 1.0.5 with one small <a href="http://lists.usefulinc.com/pipermail/redland-dev/2007-January/001498.html">patch to fix a bug</a> in that version (should be fixed in newer versions but yet to test 1.0.6). With that fix in place, I build Redland with the following steps...
+        </p>
+        <source>
+> tar xvjf redland-1.0.5.tar.gz
+> cd redland-1.0.5
+> -- apply patch from mailing list --
+> ./configure --prefix=$HOME/std-libs/redland-1.0.5 --disable-digests --with-bdb=no --with-mysql=no --with-openssl-digests=no --with-postgresql=no --with-raptor=internal --with-rasqal=internal --with-sqlite=no --with-threestore=no --with-xml-parser=libxml --disable-digests --enable-release --disable-shared --enable-static
+> make
+> make install
+        </source>
+      </section>
+      <section>
+        <title>PLplot - a Scientific Plotting Library</title>
+        <p>
+          <a href="ext:plplot">PLplot</a> is used for all the graph drawing performed by CellMLSimulator. There are some tricks to getting this all set up and there seem to be issues with the various font options depending on what your build system has installed. It looks like newer versions of PLplot will be much better in this regard, but for now I am using version 5.6.1 built with the following steps...(I had to alter the configure script to ensure the fonts provided to the configure command were used)...
+        </p>
+        <source>
+> tar xvzf plplot-5.6.1.tar.gz
+> cd plplot-5.6.1
+> ./configure --prefix=$HOME/std-libs/plplot-5.6.1 \
+  --disable-shared --disable-cxx --disable-f77 --disable-f95 \
+  --disable-java --disable-python --disable-octave --disable-tcl \
+  --disable-itcl --disable-pdl --disable-drivers --enable-png \
+  --enable-ps --enable-xwin --enable-xfig --with-double \
+  --disable-dyndrivers --disable-gcw \
+  --with-freetype-font-dir=/usr/share/fonts/dejavu-lgc \
+  --with-freetype-sans-font=DejaVuLGCSans.ttf  \
+  --with-freetype-sans-bold-font=DejaVuLGCSans-Bold.ttf  \
+  --with-freetype-sans-oblique-font=DejaVuLGCSans-Oblique.ttf  \
+  --with-freetype-sans-italic-font=DejaVuLGCSans-Oblique.ttf  \
+  --with-freetype-sans-bold-oblique-font=DejaVuLGCSans-BoldOblique.ttf  \
+  --with-freetype-sans-bold-italic-font=DejaVuLGCSans-BoldOblique.ttf  \
+  --with-freetype-serif-font=DejaVuLGCSerif.ttf  \
+  --with-freetype-serif-bold-font=DejaVuLGCSerif-Bold.ttf  \
+  --with-freetype-serif-italic-font=DejaVuLGCSerif-Oblique.ttf  \
+  --with-freetype-serif-oblique-font=DejaVuLGCSerif-Oblique.ttf  \
+  --with-freetype-serif-bold-italic-font=DejaVuLGCSerif-BoldOblique.ttf \
+  --with-freetype-serif-bold-oblique-font=DejaVuLGCSerif-BoldOblique.ttf \
+  --with-freetype-mono-font=DejaVuLGCSansMono.ttf  \
+  --with-freetype-mono-bold-font=DejaVuLGCSansMono-Bold.ttf  \
+  --with-freetype-mono-oblique-font=DejaVuLGCSansMono-Oblique.ttf  \
+  --with-freetype-mono-italic-font=DejaVuLGCSansMono-Oblique.ttf  \
+  --with-freetype-mono-bold-oblique-font=DejaVuLGCSansMono-BoldOblique.ttf  \
+  --with-freetype-mono-bold-italic-font=DejaVuLGCSansMono-BoldOblique.ttf  \
+  --with-freetype-script-font=DejaVuLGCSerif.ttf  \
+  --with-freetype-script-bold-font=DejaVuLGCSerif-Bold.ttf  \
+  --with-freetype-script-oblique-font=DejaVuLGCSerif-Oblique.ttf  \
+  --with-freetype-script-italic-font=DejaVuLGCSerif-Oblique.ttf  \
+  --with-freetype-script-bold-oblique-font=DejaVuLGCSerif-BoldOblique.ttf  \
+  --with-freetype-script-bold-italic-font=DejaVuLGCSerif-BoldOblique.ttf  \
+  --with-freetype-symbol-font=DejaVuLGCSerif.ttf  \
+  --with-freetype-symbol-bold-font=DejaVuLGCSerif-Bold.ttf  \
+  --with-freetype-symbol-oblique-font=DejaVuLGCSerif-Oblique.ttf  \
+  --with-freetype-symbol-italic-font=DejaVuLGCSerif-Oblique.ttf  \
+  --with-freetype-symbol-bold-oblique-font=DejaVuLGCSerif-BoldOblique.ttf  \
+  --with-freetype-symbol-bold-italic-font=DejaVuLGCSerif-BoldOblique.ttf
+> make
+> make install
+        </source>
+      </section>
+    </section>
+    <section>
+      <title>CMake - cross-platform make</title>
+      <p>
+        CellMLSimulator uses the <a href="ext:cmake">CMake</a> build system, which looks a promising and easy to maintain system for multi-platform build tools (the target for CellMLSimulator). It has also been adopted as the primary build system by the <a href="http://www.kde.org/">K Desktop Environment</a> &mdash; pretty strong endorsment! It is also, for me, much simpler to set up and maintain than the traditional autoconf and friends based build environment.
+      </p>
+      <p>
+        In the CellMLSimulator source tree there are modules for finding the required header and library files built above. Unless you have installed everything in the system folders, you need to provide a little bit of help to CMake in order to find all the required files. Here is what I use, based on the install paths from above and using a <code>csh</code>...
+      </p>
+      <source>
+        -- for the header files --
+        > setenv CMAKE_INCLUDE_PATH $HOME/std-libs/sundials-2.3.0/include:$HOME/std-libs/CellML-new-CCGS/include:$HOME/std-libs/hdf5-1.8.0-alpha5/include
+        -- for libraries --
+        >
+      </source>
+    </section>
+  </body>
+</document>

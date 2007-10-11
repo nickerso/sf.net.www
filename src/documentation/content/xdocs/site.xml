@@ -29,16 +29,27 @@ See http://forrest.apache.org/docs/linking.html for more info
   </about>
   <CellMLSimulator label="CellMLSimulator" href="CellMLSimulator/" tab="simulator">
     <index label="Index" href="index.html"/>
+    <building label="Build from source" href="build.html"/>
   </CellMLSimulator>
   <CellML2Dot label="CellML2Dot" href="CellML2Dot/" tab="dot">
     <index label="Index" href="index.html"/>
   </CellML2Dot>
   <external-refs>
     <sf-project href="http://sourceforge.net/projects/cellml"/>
+    <sf-svn href="https://cellml.svn.sourceforge.net/svnroot/cellml/">
+    </sf-svn>
+    <sf-svn-view href="http://cellml.svn.sourceforge.net/viewvc/cellml/">
+      <newCCGS-branch href="CellMLSimulator/branches/new-CCGS/"/>
+    </sf-svn-view>
     <cellml href="http://www.cellml.org"/>
     <api href="http://www.cellml.org/tools/api"/>
     <meta-simulation href="http://www.cellml.org/specifications/metadata/simulations"/>
     <meta-graphs href="http://www.cellml.org/specifications/metadata/graphs"/>
+    <sundials href="http://www.llnl.gov/CASC/sundials/"/>
+    <hdf5 href="http://hdfgroup.com/products/hdf5/"/>
+    <redland href="http://librdf.org/"/>
+    <plplot href="http://plplot.sourceforge.net/"/>
+    <cmake href="http://www.cmake.org/"/>
     <forrest href="http://forrest.apache.org/">
       <linking href="docs/linking.html"/>
       <validation href="docs/validation.html"/>
