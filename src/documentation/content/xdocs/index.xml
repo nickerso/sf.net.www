@@ -12,7 +12,7 @@
       Source code is available (under a <a href="http://www.mozilla.org/MPL/">MPL/GPL/LGPL tri-license</a>) using subversion with something like <code>'svn&nbsp;checkout&nbsp;https://cellml.svn.sourceforge.net/svnroot/cellml/CellML2Dot/trunk&nbsp;CellML2Dot'</code> or <code>'svn&nbsp;checkout&nbsp;https://cellml.svn.sourceforge.net/svnroot/cellml/CellMLSimulator/trunk&nbsp;CellMLSimulator'</code>. The code can also be browsed online from the <a href="ext:sf-project">SourceForge.net project page</a>.
     </p>
     <p>
-      The tools are configured using the <a href="http://www.cmake.org">CMake</a> cross platform make system. Initial instructions can be found in the BUILD files in each project. These have all been developed and used under Linux (Fedora Core 5 &amp; 6) but maybe they'll work on other platforms?
+      The tools are configured using the <a href="http://www.cmake.org">CMake</a> cross platform make system. Initial instructions are available for <a href="site:CellMLSimulator/building">CellMLSimulator</a> and some help can be found in the <code>BUILD</code> files in each project. These have all been developed and used under Linux (Fedora Core 5, 6 &amp; 7).
     </p>
   </body>
 </document>

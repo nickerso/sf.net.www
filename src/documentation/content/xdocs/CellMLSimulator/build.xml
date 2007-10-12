@@ -128,11 +128,49 @@
         In the CellMLSimulator source tree there are modules for finding the required header and library files built above. Unless you have installed everything in the system folders, you need to provide a little bit of help to CMake in order to find all the required files. Here is what I use, based on the install paths from above and using a <code>csh</code>...
       </p>
       <source>
-        -- for the header files --
         > setenv CMAKE_INCLUDE_PATH $HOME/std-libs/sundials-2.3.0/include:$HOME/std-libs/CellML-new-CCGS/include:$HOME/std-libs/hdf5-1.8.0-alpha5/include
-        -- for libraries --
-        >
+        > setenv CMAKE_LIBRARY_PATH $HOME/std-libs/sundials-2.3.0/lib:$HOME/std-libs/CellML-new-CCGS/lib:$HOME/std-libs/hdf5-1.8.0-alpha5/lib
+        > setenv CMAKE_PROGRAM_PATH $HOME/std-libs/redland-1.0.5/bin:/path/to/CellMLSimulator
       </source>
+      <p>
+        <code>CMAKE_INCLUDE_PATH</code> is used to add extra paths to search for the required header files and <code>CMAKE_LIBRARY_PATH</code> the required libraries. Redland and PLplot standard <code>config</code> scripts that are made as part of the build process which can be used to define include and library paths. <code>CMAKE_PROGRAM_PATH</code> is used to define paths to search for these config scripts. I had some trouble with the PLplot config script, so in the CellMLSimulator source directory there is a wrapper script which hardcodes the path to the actual <code>plplot-config</code> script &mdash; you'll need to change that to your local PLplot installation.
+      </p>
+    </section>
+    <section>
+      <title>CellMLSimulator</title>
+      <p>
+        The CellMLSimulator source is currently only available via the SourceForge.net subversion respository. You can grab the source using either:
+      </p>
+      <source>
+>  svn checkout https://cellml.svn.sourceforge.net/svnroot/cellml/CellMLSimulator/trunk CellMLSimulator
+      </source>
+      <p>
+        for the current <code>trunk</code> code, or alternatively:
+      </p>
+      <source>
+>  svn checkout https://cellml.svn.sourceforge.net/svnroot/cellml/CellMLSimulator/branches/new-CCGS CellMLSimulator-newCCGS
+      </source>
+      <p>
+        for the branch using the new CellML DOM API code generation services (required if you're using the current <code>trunk</code> code from the Auckland API implementation, but still under development).
+      </p>
+      <p>
+        Once you have the source checked out, all the dependencies installed, and set the CMake environment variables then you're all set to try building CellMLSimulator. I generally make a <code>build</code> directory inside <code>CellMLSimulator</code>, but you should be able to build it from anywhere. The <code>CMAKE_BUILD_TYPE</code> is used to control the type of build, with <code>Debug</code> and <code>Release</code> being the two tested types. Somthing like this...
+      </p>
+      <source>
+> cd CellMLSimulator
+> mkdir -p build/debug
+> cd build/debug
+> cmake -DCMAKE_BUILD_TYPE=Debug ../..
+> make
+> cd ../..
+> mkdir -p build/release
+> cd build/release
+> cmake -DCMAKE_BUILD_TYPE=Release ../..
+> make
+      </source>
+      <p>
+        If you are building somewhere else, simply replace <code>../..</code> with the path to the CellMLSimulator source directory. Thats pretty much it...
+      </p>
     </section>
   </body>
 </document>
