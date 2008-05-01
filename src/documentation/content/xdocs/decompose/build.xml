@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V2.0//EN" "http://forrest.apache.org/dtd/document-v20.dtd">
+<document>
+  <header>
+    <title>decompose - building from source</title>
+    <abstract>
+      Instructions on how to build decompose from source.
+    </abstract>
+  </header>
+  <body>
+    <section>
+      <title>Dependencies</title>
+      <section>
+        <title>CellML DOM API</title>
+        <p>
+          Currently requires the subversion trunk version of the Auckland implementation of the <a href="ext:api">CellML API</a>. See the CellMLSimulator <a href="site:CellMLSimulator/building">build instructions</a> for more information on getting the CellML API ready for use.
+        </p>
+      </section>
+      <section>
+        <title>libxml2</title>
+        <p>
+          The CellML API also requires libxml2 to be present, so assuming you get that to build you should be fine.
+        </p>
+      </section>
+    </section>
+    <section>
+      <title>CMake - cross-platform make</title>
+      <p>
+        <code>decompose</code> uses the <a href="ext:cmake">CMake</a> build system.
+      </p>
+      <p>
+        In the <code>decompose</code> source tree there are modules for finding the required header and library files described above. Unless you have installed everything in the system folders, you need to provide a little bit of help to CMake in order to find all the required files. Here is what I use, based on the install paths from above and using a <code>csh</code>...
+      </p>
+      <source>
+> setenv CMAKE_INCLUDE_PATH $HOME/std-libs/CellML-new-CCGS/include
+> setenv CMAKE_LIBRARY_PATH $HOME/std-libs/CellML-new-CCGS/lib
+      </source>
+      <p>
+        <code>CMAKE_INCLUDE_PATH</code> is used to add extra paths to search for the required header files and <code>CMAKE_LIBRARY_PATH</code> the required libraries.
+      </p>
+    </section>
+    <section>
+      <title>decompose</title>
+      <p>
+        The <code>decompose</code> source is currently only available via the SourceForge.net subversion respository. You can grab the source using:
+      </p>
+      <source>
+>  svn checkout https://cellml.svn.sourceforge.net/svnroot/cellml/decompose/trunk decompose
+      </source>
+      <p>
+        for the current <code>trunk</code> code.
+      </p>
+      <p>
+        Once you have the source checked out, all the dependencies installed, and set the CMake environment variables then you're all set to try building <code>decompose</code>. I generally make a <code>build</code> directory inside <code>decompose</code>, but you should be able to build it from anywhere. The <code>CMAKE_BUILD_TYPE</code> is used to control the type of build, with <code>Debug</code> and <code>Release</code> being the two tested types. Something like this...
+      </p>
+      <source>
+> cd decompose
+> mkdir -p build/debug
+> cd build/debug
+> cmake -DCMAKE_BUILD_TYPE=Debug ../..
+> make
+> cd ../..
+> mkdir -p build/release
+> cd build/release
+> cmake -DCMAKE_BUILD_TYPE=Release ../..
+> make
+      </source>
+      <p>
+        If you are building somewhere else, simply replace <code>../..</code> with the path to the <code>decompose</code> source directory. Thats pretty much it...
+      </p>
+    </section>
+  </body>
+</document>

@@ -34,6 +34,10 @@ See http://forrest.apache.org/docs/linking.html for more info
   <CellML2Dot label="CellML2Dot" href="CellML2Dot/" tab="dot">
     <index label="Index" href="index.html"/>
   </CellML2Dot>
+  <decompose label="decompose" href="decompose/" tab="decompose">
+    <index label="Index" href="index.html"/>
+    <build label="Build from source" href="build.html"/>
+  </decompose>
   <external-refs>
     <sf-project href="http://sourceforge.net/projects/cellml"/>
     <sf-svn href="https://cellml.svn.sourceforge.net/svnroot/cellml/">
@@ -41,7 +45,10 @@ See http://forrest.apache.org/docs/linking.html for more info
     <sf-svn-view href="http://cellml.svn.sourceforge.net/viewvc/cellml/">
       <newCCGS-branch href="CellMLSimulator/branches/new-CCGS/"/>
     </sf-svn-view>
-    <cellml href="http://www.cellml.org"/>
+    <cellml href="http://www.cellml.org/">
+      <spec-10 href="specifications/cellml_1.0"/>
+      <spec-11 href="specifications/cellml_1.1"/>
+    </cellml>
     <api href="http://www.cellml.org/tools/api"/>
     <meta-simulation href="http://www.cellml.org/specifications/metadata/simulations"/>
     <meta-graphs href="http://www.cellml.org/specifications/metadata/graphs"/>

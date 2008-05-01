@@ -13,7 +13,7 @@
       <section>
         <title>CellML DOM API</title>
         <p>
-          Currently requires the subversion trunk version of the Auckland implementation of the <a href="ext:api">CellML API</a>. This is complicated by the recent change in the trunk to the new code generation services. I have started work on a <a href="ext:sf-svn-view/newCCGS-branch">branch</a> working on swapping over to the new services. But the trunk should work on revisions of the API implementation prior to the merging of the new serivces.
+          Currently requires the subversion trunk version of the Auckland implementation of the <a href="ext:api">CellML API</a>.
         </p>
         <p>
           There is little documentation helping to get the Auckland API implementation built, but some documentation is starting to become <a href=" https://svn.physiomeproject.org/svn/physiome/CellML_DOM_API/trunk/docs/">available</a>. Here are the steps I use on a Fedora 6 (x86_64) machine...
@@ -139,22 +139,16 @@
     <section>
       <title>CellMLSimulator</title>
       <p>
-        The CellMLSimulator source is currently only available via the SourceForge.net subversion respository. You can grab the source using either:
+        The CellMLSimulator source is currently only available via the SourceForge.net subversion respository. You can grab the source using:
       </p>
       <source>
 >  svn checkout https://cellml.svn.sourceforge.net/svnroot/cellml/CellMLSimulator/trunk CellMLSimulator
       </source>
       <p>
-        for the current <code>trunk</code> code, or alternatively:
-      </p>
-      <source>
->  svn checkout https://cellml.svn.sourceforge.net/svnroot/cellml/CellMLSimulator/branches/new-CCGS CellMLSimulator-newCCGS
-      </source>
-      <p>
-        for the branch using the new CellML DOM API code generation services (required if you're using the current <code>trunk</code> code from the Auckland API implementation, but still under development).
+        for the current <code>trunk</code> code.
       </p>
       <p>
-        Once you have the source checked out, all the dependencies installed, and set the CMake environment variables then you're all set to try building CellMLSimulator. I generally make a <code>build</code> directory inside <code>CellMLSimulator</code>, but you should be able to build it from anywhere. The <code>CMAKE_BUILD_TYPE</code> is used to control the type of build, with <code>Debug</code> and <code>Release</code> being the two tested types. Somthing like this...
+        Once you have the source checked out, all the dependencies installed, and set the CMake environment variables then you're all set to try building CellMLSimulator. I generally make a <code>build</code> directory inside <code>CellMLSimulator</code>, but you should be able to build it from anywhere. The <code>CMAKE_BUILD_TYPE</code> is used to control the type of build, with <code>Debug</code> and <code>Release</code> being the two tested types. Something like this...
       </p>
       <source>
 > cd CellMLSimulator

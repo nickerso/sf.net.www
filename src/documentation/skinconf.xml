@@ -186,6 +186,13 @@ which will be used to configure the chosen Forrest skin.
     img.float-right {
       float: right;
     }
+    pre.code {
+      background: #f0f0f0;
+      padding-left: 1em;
+      padding-top: 1em;
+      <!-- don't need bottom as long as always put the /source on the next line -->
+      overflow: auto;
+    }
     <!--Example:
         To override the colours of links only in the footer.
     -->

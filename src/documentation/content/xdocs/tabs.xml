@@ -17,6 +17,7 @@
   <tab id="" label="Home" dir="" indexfile="index.html"/>
   <tab id="simulator" label="CellMLSimulator" dir="CellMLSimulator" indexfile="index.html"/>
   <tab id="dot" label="CellML2Dot" dir="CellML2Dot" indexfile="index.html"/>
+  <tab id="decompose" label="decompose" dir="decompose" indexfile="index.html"/>
   <!--
   <tab id="samples" label="Samples" dir="samples" indexfile="sample.html">
     <tab id="samples-index" label="Index" dir="samples" indexfile="index.html"/>
