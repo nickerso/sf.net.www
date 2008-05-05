@@ -208,6 +208,11 @@
             <strong>Component-scope units</strong>: units which are defined within a component are copied to the matching component in the decomposed model. Variables calculated in the component which use such units are not exposed to the interface component. Parameters and initial values don't check this, so if any parameters or initial values use component-scope units then the resultant decomposed model has undefined behaviour. If the local units name matches that of a global units then the model will still be valid, but potentially incorrect. If the name doesn't match, then the decomposed model will be invalid and the user will need to manually touch up the units.
           </p>
         </li>
+	<li>
+	  <p>
+		<strong>Reactions</strong>: the reaction element is totally ignored.
+	  </p>
+	</li>
       </ul>
     </section>
   </body>
