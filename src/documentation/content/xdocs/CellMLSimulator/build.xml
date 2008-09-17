@@ -13,18 +13,16 @@
       <section>
         <title>CellML DOM API</title>
         <p>
-          Currently requires the subversion trunk version of the Auckland implementation of the <a href="ext:api">CellML API</a>.
+          Currently using version 1.4 of the Auckland implementation of the <a href="ext:api">CellML API</a>.
         </p>
         <p>
           There is little documentation helping to get the Auckland API implementation built, but some documentation is starting to become <a href=" https://svn.physiomeproject.org/svn/physiome/CellML_DOM_API/trunk/docs/">available</a>. Here are the steps I use on a Fedora 6 (x86_64) machine...
         </p>
         <source>
-> svn checkout https://svn.physiomeproject.org/svn/physiome/CellML_DOM_API/trunk/ CellML_DOM_API
+[Download and extract the API source]
 > mkdir CellML_DOM_API-build
-> cd CellML_DOM_API
-> aclocal &amp;&amp; autoconf &amp;&amp; automake
-> cd ../CellML_DOM_API-build
-> ../CellML_DOM_API/configure --prefix $HOME/std-libs/CellML-new-CCGS --enable-corba=no --enable-context=no --enable-ccgs --enable-cis=no --enable-server=no --enable-static --enable-shared=no --enable-annotools --enable-cuses --enable-cevas --enable-vacss --enable-malaes
+> cd CellML_DOM_API-build
+> ../CellML_DOM_API_1_4/configure --prefix $HOME/std-libs/CellML-1.4 --enable-corba=no --enable-context=no --enable-ccgs --enable-cis=no --enable-server=no --enable-static --enable-shared=no --enable-annotools --enable-cuses --enable-cevas --enable-vacss --enable-malaes
 > make -j 4
 > make install
         </source>
@@ -45,12 +43,12 @@
       <section>
         <title>HDF5</title>
         <p>
-          CellMLSimulator uses <a href="ext:hdf5">HDF5</a> for high performance data storage. In testing, the best performance was obtained using the PacketTable interface available in the 1.8.0 testing versions. Currently I am using HDF5 version 1.8.0-alpha5 built with the following steps...
+          CellMLSimulator uses <a href="ext:hdf5">HDF5</a> for high performance data storage. In testing, the best performance was obtained using the PacketTable interface available in the 1.8.0 testing versions. Currently I am using HDF5 version 1.8.1 built with the following steps...
         </p>
         <source>
-> tar xvjf hdf5-1.8.0-alpha5.tar.bz2
-> cd hdf5-1.8.0-alpha5
-> ./configure --prefix=$HOME/std-libs/hdf5-1.8.0-alpha5 --disable-shared --enable-static-exec
+> tar xvjf hdf5-1.8.1.tar.bz2
+> cd hdf5-1.8.1
+> ./configure --prefix=$HOME/std-libs/hdf5-1.8.1 --disable-shared --enable-static-exec
 > make
 > make install
         </source>
@@ -58,13 +56,12 @@
       <section>
         <title>Redland RDF Libraries</title>
         <p>
-          CellMLSimulator uses the <a href="ext:redland">Redland RDF Library</a> for handling metadata specified using RDF. I am currently using version 1.0.5 with one small <a href="http://lists.usefulinc.com/pipermail/redland-dev/2007-January/001498.html">patch to fix a bug</a> in that version (should be fixed in newer versions but yet to test 1.0.6). With that fix in place, I build Redland with the following steps...
+          CellMLSimulator uses the <a href="ext:redland">Redland RDF Library</a> for handling metadata specified using RDF. I am currently using version 1.0.5 with one small <a href="http://lists.usefulinc.com/pipermail/redland-dev/2007-January/001498.html">patch to fix a bug</a> in that version (should be fixed in newer versions but yet to test 1.0.6). <strong>Yep, all good with 1.0.6</strong>. With that fix in place, I build Redland with the following steps...
         </p>
         <source>
-> tar xvjf redland-1.0.5.tar.gz
-> cd redland-1.0.5
-> -- apply patch from mailing list --
-> ./configure --prefix=$HOME/std-libs/redland-1.0.5 --disable-digests --with-bdb=no --with-mysql=no --with-openssl-digests=no --with-postgresql=no --with-raptor=internal --with-rasqal=internal --with-sqlite=no --with-threestore=no --with-xml-parser=libxml --disable-digests --enable-release --disable-shared --enable-static
+> tar xvjf redland-1.0.6.tar.gz
+> cd redland-1.0.6
+> ./configure --prefix=$HOME/std-libs/redland-1.0.6 --disable-digests --with-bdb=no --with-mysql=no --with-openssl-digests=no --with-postgresql=no --with-raptor=internal --with-rasqal=internal --with-sqlite=no --with-threestore=no --with-xml-parser=libxml --disable-digests --enable-release --disable-shared --enable-static
 > make
 > make install
         </source>
@@ -117,6 +114,15 @@
 > make
 > make install
         </source>
+        <p>
+          Note: now using PLplot 5.9.0 and things are much better...
+        </p>
+      </section>
+      <section>
+        <title>YAJL - Yet Another JSON Library</title>
+        <p>
+          <a href="ext:yajl">YAJL</a> is used for the generation and serialisation of the JSON data used in creating <a href="ext:doi/reference-descriptions">reference descriptions</a> based on annotated CellML models.
+        </p>
       </section>
     </section>
     <section>
@@ -128,12 +134,13 @@
         In the CellMLSimulator source tree there are modules for finding the required header and library files built above. Unless you have installed everything in the system folders, you need to provide a little bit of help to CMake in order to find all the required files. Here is what I use, based on the install paths from above and using a <code>csh</code>...
       </p>
       <source>
-        > setenv CMAKE_INCLUDE_PATH $HOME/std-libs/sundials-2.3.0/include:$HOME/std-libs/CellML-new-CCGS/include:$HOME/std-libs/hdf5-1.8.0-alpha5/include
-        > setenv CMAKE_LIBRARY_PATH $HOME/std-libs/sundials-2.3.0/lib:$HOME/std-libs/CellML-new-CCGS/lib:$HOME/std-libs/hdf5-1.8.0-alpha5/lib
-        > setenv CMAKE_PROGRAM_PATH $HOME/std-libs/redland-1.0.5/bin:/path/to/CellMLSimulator
+> setenv CMAKE_INCLUDE_PATH $HOME/std-libs/yajl-0.4.0/include/:$HOME/std-libs/sundials-2.3.0/include/:$HOME/std-libs/CellML-1.4/include/:$HOME/std-libs/hdf5-1.8.1/include/
+> setenv CMAKE_LIBRARY_PATH $HOME/std-libs/yajl-0.4.0/lib/:$HOME/std-libs/sundials-2.3.0/lib/:$HOME/std-libs/CellML-1.4/lib/:$HOME/std-libs/hdf5-1.8.1/lib/
+> setenv CMAKE_PROGRAM_PATH $HOME/std-libs/redland-1.0.6
+> setenv PKG_CONFIG_PATH $HOME/std-libs/plplot-5.9.0/lib/pkgconfig/
       </source>
       <p>
-        <code>CMAKE_INCLUDE_PATH</code> is used to add extra paths to search for the required header files and <code>CMAKE_LIBRARY_PATH</code> the required libraries. Redland and PLplot standard <code>config</code> scripts that are made as part of the build process which can be used to define include and library paths. <code>CMAKE_PROGRAM_PATH</code> is used to define paths to search for these config scripts. I had some trouble with the PLplot config script, so in the CellMLSimulator source directory there is a wrapper script which hardcodes the path to the actual <code>plplot-config</code> script &mdash; you'll need to change that to your local PLplot installation.
+        <code>CMAKE_INCLUDE_PATH</code> is used to add extra paths to search for the required header files and <code>CMAKE_LIBRARY_PATH</code> the required libraries. Redland <code>config</code> scripts that are made as part of the build process which can be used to define include and library paths. <code>CMAKE_PROGRAM_PATH</code> is used to define paths to search for this config script. The standard <code>pkg-config</code> tool is used to define the required PLplot definitions, so we need to use the <code>PKG_CONFIG_PATH</code> environment variable to specify where to find it.
       </p>
     </section>
     <section>
@@ -156,11 +163,13 @@
 > cd build/debug
 > cmake -DCMAKE_BUILD_TYPE=Debug ../..
 > make
+> make test
 > cd ../..
 > mkdir -p build/release
 > cd build/release
 > cmake -DCMAKE_BUILD_TYPE=Release ../..
 > make
+> make test
       </source>
       <p>
         If you are building somewhere else, simply replace <code>../..</code> with the path to the CellMLSimulator source directory. Thats pretty much it...

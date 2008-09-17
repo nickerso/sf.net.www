@@ -10,5 +10,19 @@
     <p>
       This is a tool built on top of the C Code Generation Service (CCGS) from the CellML API implementation, freely available from the <a href="ext:api">CellML Project</a>. It uses the CellML <a href="ext:meta-simulation">simulation</a> and <a href="ext:meta-graphs">graphing</a> metadata to decide what simulations need to be performed using the models specified in the metadata and then (optionally) produces the described plots. It also has support for some post-processing analysis of the simulation results.
     </p>
+    <section>
+      <title>Publications</title>
+      <p>
+        There is now a growing list of scientific publications utilising CellMLSimulator:
+      </p>
+      <ul>
+        <li>
+          Nickerson, D. P., Corrias, A., and Buist, M. L. (2008). <a href="ext:doi/reference-descriptions">Reference descriptions of cellular electrophysiology models</a>. <em>Bioinformatics</em>, <strong>24</strong>(8), 1112–1114. [<a href="http://www.bioeng.nus.edu.sg/compbiolab/p2/">Online supplement</a>.]
+        </li>
+        <li>
+          Nickerson, D. and Buist, M. (2008). <a href="ext:doi/practical-CellML-1.1">Practical application of CellML 1.1: The integration of new mechanisms into a human ventricular myocyte model</a>. Prog Biophys Mol Biol, <strong>98</strong>(1), 38–51. [<a href="http://www.bioeng.nus.edu.sg/compbiolab/papers/nickerson-PBMB-2008/">Online supplement</a>.]
+        </li>
+      </ul>
+    </section>
   </body>
 </document>
