@@ -136,7 +136,7 @@
       <source>
 > setenv CMAKE_INCLUDE_PATH $HOME/std-libs/yajl-0.4.0/include/:$HOME/std-libs/sundials-2.3.0/include/:$HOME/std-libs/CellML-1.4/include/:$HOME/std-libs/hdf5-1.8.1/include/
 > setenv CMAKE_LIBRARY_PATH $HOME/std-libs/yajl-0.4.0/lib/:$HOME/std-libs/sundials-2.3.0/lib/:$HOME/std-libs/CellML-1.4/lib/:$HOME/std-libs/hdf5-1.8.1/lib/
-> setenv CMAKE_PROGRAM_PATH $HOME/std-libs/redland-1.0.6
+> setenv CMAKE_PROGRAM_PATH $HOME/std-libs/redland-1.0.6/bin
 > setenv PKG_CONFIG_PATH $HOME/std-libs/plplot-5.9.0/lib/pkgconfig/
       </source>
       <p>
