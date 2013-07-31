@@ -8,6 +8,9 @@
     <p>
       <strong>Welcome!</strong> This will be a place for Andre to put his <a href="ext:cellml">CellML</a> software, just in case other people find some use in it. Andre currently has three tools — a <a href="site:CellMLSimulator">simulation tool</a>, a <a href="site:CellML2Dot">&quot;debugging&quot;/hierarchy visualisation tool</a>, and now a <a href="site:decompose">model decomposition utility</a>. Stay tuned as Andre tries to find the time to document the source code and fix up this web site.
     </p>
+    <note>
+    	Andre has a <a href="https://code.google.com/p/cellml-simulator/">new version</a> of his simulation tool available which is a stripped down version of the <a href="site:CellMLSimulator">simulation tool</a> found here. It is recommended to use that software.
+    </note>
     <p>
       Source code is available (under a <a href="http://www.mozilla.org/MPL/">MPL/GPL/LGPL tri-license</a>) using subversion with something like  <code>'svn&nbsp;checkout&nbsp;https://cellml.svn.sourceforge.net/svnroot/cellml/CellMLSimulator/trunk&nbsp;CellMLSimulator'</code> or <code>'svn&nbsp;checkout&nbsp;https://cellml.svn.sourceforge.net/svnroot/cellml/CellML2Dot/trunk&nbsp;CellML2Dot'</code> or <code>'svn&nbsp;checkout&nbsp;https://cellml.svn.sourceforge.net/svnroot/cellml/decompose/trunk&nbsp;decompose'</code>. The code can also be browsed online from the <a href="ext:sf-project">SourceForge.net project page</a>.
     </p>
